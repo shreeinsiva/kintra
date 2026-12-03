@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Kintra Workplace Social Feed — 3-Column Desktop / Single-Column Mobile
+   ========================================================================== */
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 280px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.feed-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  position: sticky;
+  top: calc(var(--navbar-height) + 1.5rem);
+}
+
+.feed-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+/* ---- Profile Summary Card (Left Rail) ---- */
+.profile-mini {
+  overflow: hidden;
+}
+
+.profile-mini__banner {
+  height: 58px;
+  background: var(--gradient-brand);
+}
+
+.profile-mini__body {
+  padding: 0 1.15rem 1.15rem;
+  margin-top: -26px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.profile-mini__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  border: 3px solid var(--bg-surface);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.profile-mini__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-mini__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-mini__meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.profile-mini__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.profile-mini__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-mini__stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---- Rail Card List ---- */
+.rail-card {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.rail-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.shortcut-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.shortcut-btn:hover {
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.shortcut-btn--active {
+  background-color: var(--color-indigo-soft);
+  color: var(--color-indigo);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .shortcut-btn--active {
+  color: #a5b4fc;
+}
+
+.shortcut-btn__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.shortcut-btn__count {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ---- Create Post Composer ---- */
+.composer-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.composer-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.composer-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 84px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.composer-textarea:focus {
+  background-color: var(--bg-input);
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.composer-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.composer-preview {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+}
+
+.composer-preview img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.composer-preview__remove {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background-color: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.composer-preview__remove:hover {
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #ffffff;
+}
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ---- Feed Filter Strip ---- */
+.feed-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.feed-active-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Post Card ---- */
+.post-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.post-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.post-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.post-card__author-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.post-card__meta {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.1rem;
+}
+
+.post-menu-wrap {
+  position: relative;
+}
+
+.post-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  min-width: 158px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 0.35rem;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.post-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.post-menu__item:hover {
+  background-color: var(--bg-surface-subtle);
+}
+
+.post-menu__item--danger {
+  color: var(--status-danger);
+}
+
+.post-menu__item--danger:hover {
+  background-color: var(--status-danger-bg);
+}
+
+.post-card__text {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-card__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+}
+
+.post-card__media img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.post-card__media-fallback {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.post-card__counts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.post-card__actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.post-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.post-action-btn:hover {
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.post-action-btn--liked {
+  color: var(--color-indigo);
+  background-color: var(--color-indigo-soft);
+}
+
+[data-theme='dark'] .post-action-btn--liked {
+  color: #a5b4fc;
+}
+
+.post-action-btn--saved {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+/* ---- Comments Section inside PostCard ---- */
+.comments-section {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.comment-input {
+  flex: 1;
+  min-height: 38px;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.comment-bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-subtle);
+}
+
+.comment-bubble__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.comment-bubble__author {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.comment-bubble__time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.comment-bubble__text {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  line-height: 1.48;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comment-bubble__actions {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.comment-inline-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.comment-inline-btn:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.comment-inline-btn--danger:hover {
+  color: var(--status-danger);
+}
+
+/* ---- Right Rail Lists (Online, Trending, Suggestions) ---- */
+.rail-person-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rail-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.rail-person__info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.rail-person__name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-person__sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.trending-item {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.trending-item:hover,
+.trending-item--active {
+  background-color: var(--bg-surface-subtle);
+}
+
+.trending-item__name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.trending-item__meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.feed-load-more {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1rem;
+}
+
+/* ---- Responsive Collapse ---- */
+@media (max-width: 1240px) {
+  .feed-grid {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+
+  .feed-rail--right {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .feed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-rail--left {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .post-card__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

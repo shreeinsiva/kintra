@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Kintra Design System — CSS Custom Properties (Light & Dark Themes)
+   Plain CSS architecture with semantic tokens, spacing, radii, and elevation.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand & Accent Palette (Blue / Indigo / Subtle Purple) */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-primary-soft: rgba(37, 99, 235, 0.09);
+  --color-primary-border: rgba(37, 99, 235, 0.26);
+
+  --color-indigo: #4f46e5;
+  --color-indigo-hover: #4338ca;
+  --color-indigo-soft: rgba(79, 70, 229, 0.09);
+
+  --color-accent: #7c3aed;
+  --color-accent-soft: rgba(124, 58, 237, 0.09);
+
+  /* Light Mode Neutrals (60% canvas / 30% structural surfaces) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --bg-surface-hover: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-input-disabled: #f1f5f9;
+  --bg-overlay: rgba(15, 23, 42, 0.52);
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Borders & Dividers */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #4f46e5;
+
+  /* Semantic Status Colors */
+  --status-success: #15803d;
+  --status-success-bg: #f0fdf4;
+  --status-success-border: #bbf7d0;
+
+  --status-warning: #b45309;
+  --status-warning-bg: #fffbeb;
+  --status-warning-border: #fde68a;
+
+  --status-danger: #dc2626;
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #fecaca;
+
+  --status-info: #1d4ed8;
+  --status-info-bg: #eff6ff;
+  --status-info-border: #bfdbfe;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14), 0 8px 16px -8px rgba(15, 23, 42, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.22);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #6d28d9 100%);
+  --gradient-auth-panel: linear-gradient(155deg, #0f172a 0%, #1e1b4b 48%, #312e81 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #ffffff 100%);
+
+  /* Skeleton shimmer */
+  --skeleton-base: #e2e8f0;
+  --skeleton-highlight: #f1f5f9;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+
+  /* Layout Dimensions */
+  --sidebar-width: 260px;
+  --navbar-height: 64px;
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-active: #2563eb;
+  --color-primary-soft: rgba(59, 130, 246, 0.16);
+  --color-primary-border: rgba(96, 165, 250, 0.35);
+
+  --color-indigo: #6366f1;
+  --color-indigo-hover: #818cf8;
+  --color-indigo-soft: rgba(99, 102, 241, 0.18);
+
+  --color-accent: #8b5cf6;
+  --color-accent-soft: rgba(139, 92, 246, 0.18);
+
+  --bg-canvas: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-subtle: #1e293b;
+  --bg-surface-hover: #1a2438;
+  --bg-input: #0f172a;
+  --bg-input-disabled: #1e293b;
+  --bg-overlay: rgba(2, 6, 23, 0.72);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --border-focus: #818cf8;
+
+  --status-success: #4ade80;
+  --status-success-bg: rgba(22, 163, 74, 0.14);
+  --status-success-border: rgba(74, 222, 128, 0.28);
+
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(217, 119, 6, 0.14);
+  --status-warning-border: rgba(251, 191, 36, 0.28);
+
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(220, 38, 38, 0.16);
+  --status-danger-border: rgba(248, 113, 113, 0.32);
+
+  --status-info: #93c5fd;
+  --status-info-bg: rgba(37, 99, 235, 0.18);
+  --status-info-border: rgba(147, 197, 253, 0.3);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.56);
+  --shadow-focus: 0 0 0 3px rgba(129, 140, 248, 0.32);
+
+  --gradient-auth-panel: linear-gradient(155deg, #060b16 0%, #17153b 52%, #242161 100%);
+  --gradient-surface: linear-gradient(180deg, #131c2e 0%, #111827 100%);
+
+  --skeleton-base: #1e293b;
+  --skeleton-highlight: #293548;
+}
